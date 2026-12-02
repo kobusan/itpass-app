@@ -162,6 +162,18 @@ html.js .chapter+.chapter{border-top:0}
 .chapter header{padding-right:52px}
 section{scroll-margin-top:16px}
 hr.words-end{border:0;border-top:2px solid var(--line);margin:28px 0}
+.plantab{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--fg);border-radius:6px;padding:10px 10px;margin:2px 0 4px;font-size:14px;border-bottom:1px solid var(--line)}
+.plantab:hover{background:var(--bg)}
+.plantab[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+.plan-row{border-bottom:1px solid var(--line);padding:10px 0!important}
+.plan-d{flex:none;width:84px;font-weight:700;font-variant-numeric:tabular-nums}
+.plan-b{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+.plan-area{font-size:12px;color:var(--muted);width:100%;font-family:var(--f-jp)}
+.plan-ch{text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;font-size:14px;white-space:nowrap}
+.plan-ch .jp{font-size:12px}
+.plan-note{font-size:13px;color:var(--muted);width:100%}
+.plan-row:has(input:checked) .plan-d{color:var(--muted);text-decoration:line-through}
+.plan-steps li{margin:4px 0}
 .chapter nav.toc{display:none}
 html.js .kq-body>ol>li{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
 html.js .kq-body>ol>li:hover{border-color:var(--accent)}
@@ -179,6 +191,7 @@ html.js .kq-body>ol>li:hover{border-color:var(--accent)}
 <body>
 <details id="menuD"><summary class="burger" aria-label="목차"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1H17M1 7H17M1 13H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></summary>
 <nav class="menu" id="chmenu" aria-label="목차">
+<a class="plantab" href="#plan"><span aria-hidden="true">📅</span><b>공부 순서</b></a>
 <div class="mgroup">ストラテジ系</div>
 <details class="chd" data-ch="ch1"><summary class="tab"><b>1장</b><span class="jp">企業活動</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#ch1" data-sec="ch1-words">용어</a><div class="sep"></div><a href="#ch1-s1">01-01 기업 활동</a><a href="#ch1-s2">01-02 기업의 책임</a><a href="#ch1-s3">01-03 경영자원</a><a href="#ch1-s4">01-04 경영 조직</a><a href="#ch1-s5">01-05 업무 분석</a><a href="#ch1-s6">01-06 의사결정</a><a href="#ch1-s7">01-07 손익분기점</a><a href="#ch1-s8">01-08 재무제표</a><div class="sep"></div><a href="#ch1-check">체크리스트</a></div></details>
 <details class="chd" data-ch="ch2"><summary class="tab"><b>2장</b><span class="jp">法務</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#ch2" data-sec="ch2-words">용어</a><div class="sep"></div><a href="#ch2-s1">02-01 지적재산권</a><a href="#ch2-s2">02-02 산업재산권</a><a href="#ch2-s3">02-03 보안 법규</a><a href="#ch2-s4">02-04 노동·거래 법규</a><a href="#ch2-p1">기출 경향 ①</a><a href="#ch2-s5">02-05 그 밖의 법률</a><a href="#ch2-s6">02-06 표준화</a><a href="#ch2-p2">기출 경향 ②</a><div class="sep"></div><a href="#ch2-check">체크리스트</a></div></details>
@@ -198,6 +211,44 @@ html.js .kq-body>ol>li:hover{border-color:var(--accent)}
 <details class="chd" data-ch="ch14"><summary class="tab"><b>14장</b><span class="jp">ネットワーク</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#ch14" data-sec="ch14-words">용어</a><div class="sep"></div><a href="#ch14-s1">14-01 LAN과 WAN</a><a href="#ch14-s2">14-02 네트워크 기기</a><a href="#ch14-s3">14-03 통신 프로토콜</a><a href="#ch14-s4">14-04 인터넷의 구조</a><a href="#ch14-s5">14-05 인터넷 서비스</a><a href="#ch14-p1">기출 경향</a><div class="sep"></div><a href="#ch14-check">체크리스트</a></div></details>
 <details class="chd" data-ch="ch15"><summary class="tab"><b>15장</b><span class="jp">情報セキュリティ</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#ch15" data-sec="ch15-words">용어</a><div class="sep"></div><a href="#ch15-s1">15-01 위협</a><a href="#ch15-s2">15-02 리스크 관리</a><a href="#ch15-s3">15-03 보안 관리</a><a href="#ch15-p1">기출 ①</a><a href="#ch15-s4">15-04 암호 기술</a><a href="#ch15-s5">15-05 디지털 서명·인증국</a><a href="#ch15-s6">15-06 대책</a><a href="#ch15-p2">기출 ②</a><div class="sep"></div><a href="#ch15-check">체크리스트</a></div></details>
 </nav></details>
+<div class="chapter" id="plan">
+<div class="wrap">
+<header>
+  <div class="eyebrow">ITパスポート · 공부 순서</div>
+  <h1>공부 순서 <span class="jp">学習計画</span></h1>
+  <p class="lead">계산이 많고 비중이 큰 テクノロジ系부터 하고, ストラテジ系 → マネジメント系 순서로 가요. 끝낸 날은 체크하세요(이 기기에 저장돼요).</p>
+</header>
+<section id="plan-days" class="check">
+<h2><span class="no">일정</span><span>12/13 시험까지</span></h2>
+<label class="plan-row"><input type="checkbox" id="plan-d1"><span class="plan-d">12/3 (목)</span><span class="plan-b"><span class="plan-area">テクノロジ系</span><a class="plan-ch" href="#ch9">9장 <span class="jp">基礎理論とアルゴリズム</span></a> <a class="plan-ch" href="#ch10">10장 <span class="jp">コンピュータシステム</span></a><span class="plan-note">9장은 계산이 많아요. 시간을 넉넉히 잡으세요.</span></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d2"><span class="plan-d">12/4 (금)</span><span class="plan-b"><span class="plan-area">テクノロジ系</span><a class="plan-ch" href="#ch11">11장 <span class="jp">ハードウェア</span></a> <a class="plan-ch" href="#ch12">12장 <span class="jp">ソフトウェア</span></a> <a class="plan-ch" href="#ch13">13장 <span class="jp">データベース</span></a></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d3"><span class="plan-d">12/5 (토)</span><span class="plan-b"><span class="plan-area">テクノロジ系</span><a class="plan-ch" href="#ch14">14장 <span class="jp">ネットワーク</span></a> <a class="plan-ch" href="#ch15">15장 <span class="jp">情報セキュリティ</span></a></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d4"><span class="plan-d">12/6 (일)</span><span class="plan-b"><span class="plan-area">ストラテジ系</span><a class="plan-ch" href="#ch1">1장 <span class="jp">企業活動</span></a> <a class="plan-ch" href="#ch2">2장 <span class="jp">法務</span></a> <a class="plan-ch" href="#ch3">3장 <span class="jp">経営戦略マネジメント</span></a></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d5"><span class="plan-d">12/7 (월)</span><span class="plan-b"><span class="plan-area">ストラテジ系</span><a class="plan-ch" href="#ch4">4장 <span class="jp">技術戦略マネジメント</span></a> <a class="plan-ch" href="#ch5">5장 <span class="jp">システム戦略</span></a></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d6"><span class="plan-d">12/8 (화)</span><span class="plan-b"><span class="plan-area">マネジメント系</span><a class="plan-ch" href="#ch6">6장 <span class="jp">開発技術</span></a> <a class="plan-ch" href="#ch7">7장 <span class="jp">プロジェクトマネジメント</span></a> <a class="plan-ch" href="#ch8">8장 <span class="jp">サービスマネジメントとシステム監査</span></a></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d7"><span class="plan-d">12/9 (수)</span><span class="plan-b"><span><b>모의고사 1회</b> (100문제·120분) → 틀린 문제의 레슨으로 돌아가 다시 읽기</span></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d8"><span class="plan-d">12/10 (목)</span><span class="plan-b"><span>약한 장 복습 · 레슨 기출 중 틀린 것 다시 풀기</span></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d9"><span class="plan-d">12/11 (금)</span><span class="plan-b"><span><b>모의고사 2회</b> → 오답 정리</span></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d10"><span class="plan-d">12/12 (토)</span><span class="plan-b"><span>전 장 단어장·체크리스트만 빠르게 훑기 · 일찍 자기</span></span></label>
+<label class="plan-row"><input type="checkbox" id="plan-d11"><span class="plan-d">12/13 (일)</span><span class="plan-b"><span><b>시험</b> 🎯</span></span></label>
+</section>
+<section id="plan-how">
+<h2><span class="no">방법</span><span>하루 공부하는 방법 (장마다)</span></h2>
+<ol class="plan-steps">
+<li>메뉴에서 그 장의 <b>용어</b>(맨 위 단어장)를 먼저 훑어요. 다 외우려 하지 말고 낯선 말만 체크해요.</li>
+<li>레슨을 순서대로 읽고, 레슨마다 <b>기출을 바로 풀어요.</b> 일본어로 먼저 풀고, 막힐 때만 "한국어로 보기"를 여세요.</li>
+<li>틀린 문제는 해설을 읽고 레슨 본문에서 해당 부분을 다시 봐요.</li>
+<li>장 끝의 <b>체크리스트</b>를 체크하고 마무리해요.</li>
+</ol>
+<div class="exam"><b class="tag">참고</b>
+<ul>
+<li>09-09(함수)는 노트에 기출이 없어요. 모의고사의 의사언어 문제로 연습하세요.</li>
+<li>모의고사: IPA 공식 공개 문제, 또는 itpassportsiken.com의 「過去問道場」.</li>
+<li>합격 기준: <b>총점 600/1000 이상</b> + <b>세 분야 각각 300/1000 이상</b>. 모의고사에서 낮은 분야가 있으면 12/10에 그 분야를 집중해서 보세요.</li>
+</ul></div>
+</section>
+</div>
+</div>
 <div class="chapter" id="ch1">
 <div class="wrap">
 <header>
@@ -13636,13 +13687,14 @@ DELETE FROM 회원 WHERE 회원ID = 'M04';                 <span class="c">-- �
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && md.open){ md.open=false; } });
   function show(){
     var h=decodeURIComponent((location.hash||'').slice(1));
-    var ch=(h.match(/^ch\d+/)||[])[0];
+    var ch=(h.match(/^(ch\d+|plan)/)||[])[0];
     if(!ch||!document.getElementById(ch)){
       try{ch=localStorage.getItem('itpass-last')||'';}catch(e){ch='';}
       if(!ch||!document.getElementById(ch)) ch=panes[0]&&panes[0].id;
     }
     panes.forEach(function(p){p.hidden=(p.id!==ch);});
     chs.forEach(function(d){ var t=d.querySelector('.tab'); if(d.getAttribute('data-ch')===ch) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+    var pt=menu.querySelector('.plantab'); if(ch==='plan') pt.setAttribute('aria-current','page'); else pt.removeAttribute('aria-current');
     try{localStorage.setItem('itpass-last',ch);}catch(e){}
     observe(ch);
     var el=h&&h!==ch&&document.getElementById(h);
