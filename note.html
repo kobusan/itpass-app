@@ -475,7 +475,7 @@ html.pop-on body{overflow:hidden}
 <details class="chd" data-ch="cptd14"><summary class="tab"><b>14장 상세</b><span class="jp">ネットワーク</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd14-k1">14-01 LAN과 WAN</a><a href="#cptd14-k2">14-02 네트워크 기기</a><a href="#cptd14-k3">14-03 통신 프로토콜</a><a href="#cptd14-k4">14-04 인터넷의 구조</a><a href="#cptd14-k5">14-05 인터넷 서비스</a></div></details>
 <details class="chd" data-ch="cptd15"><summary class="tab"><b>15장 상세</b><span class="jp">情報セキュリティ</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd15-k1">15-01 정보 보안의 위협</a><a href="#cptd15-k2">15-02 리스크 관리</a><a href="#cptd15-k3">15-03 정보 보안 관리</a><a href="#cptd15-k4">15-04 암호 기술의 기본</a><a href="#cptd15-k5">15-05 디지털 서명과 인증국</a><a href="#cptd15-k6">15-06 위협에 대한 대책</a></div></details></details>
 <a class="plantab termtab" href="#terms"><b>가나다순 용어리스트</b><span>모든 장 · A4 인쇄</span></a></details>
-<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261209-1803</div></nav></details>
+<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261209-1810</div></nav></details>
 <div class="chapter" id="terms">
 <div class="wrap">
 <header>
@@ -30264,7 +30264,7 @@ window.fillFlow2 = function (pane) {
     function ok(x){ return x && !/^[0-9.,%]+$/.test(x) && (x.length>=3 || /^[A-Z0-9]{2}$/.test(x)); }
     document.querySelectorAll('.chapter[id^=cptd] li[data-u]>.cb>b').forEach(function(b0){ if(!b0.querySelector('.jp,.bm')) return; /* 묶음 제목(용어 아님)은 빼기 */ var li=b0.parentElement.parentElement, b=b0.cloneNode(true); b.querySelectorAll('.bm').forEach(function(x){ x.remove(); });
       var u=li.getAttribute('data-u'), j=b.querySelector('.jp'), ko=(j?j.textContent:b.textContent).trim(), jp=j?b.firstChild.textContent.trim():'';
-      [ko,jp].forEach(function(x){ var y=sq(x); if(ok(y)&&!AL[y]) AL[y]=u; else if(y&&y.length===2&&!EX[y]) EX[y]=u; });
+      [ko,jp].forEach(function(x){ var y=sq(x); if((ok(y)||(y&&y.length===2&&/^[가-힣]{2}$/.test(y)&&!STOP2[y]))&&!AL[y]) AL[y]=u; else if(y&&y.length===2&&!EX[y]) EX[y]=u; });
       /* 덜 확실한 별칭: 일본어 이름의 첫 낱말(읽기 빼기), 영문 약어 머리(MAC 어드레스 → MAC), 어드레스 → 주소 */
       var der=[]; if(jp.indexOf(' ')>0) der.push(jp.split(' ')[0]);
       [ko,jp].forEach(function(x){ var m=x.match(/^[A-Z][A-Z0-9]+(?=[ ・·가-힣ァ-ヶー])/); if(m) der.push(m[0]); [['어드레스','주소'],['패스워드','비밀번호']].forEach(function(w){ if(x.indexOf(w[0])>=0){ var v=x.split(w[0]).join(w[1]); der.push(v); if(/공격$/.test(v)) der.push(v.replace(/[ ]*공격$/,'')); } }); });
@@ -30273,18 +30273,79 @@ window.fillFlow2 = function (pane) {
         SUF.forEach(function(f){ if(x.length>f.length&&x.slice(-f.length)===f) der.push(x.slice(0,-f.length).trim()); });
         if(/[권権]$/.test(x)) der.push(x.slice(0,-1)+(x.slice(-1)==='권'?'법':'法')); });
       (SYN[ko]||[]).forEach(function(x){ der.push(x); });
-      der.forEach(function(x){ var y=sq(x); if(ok(y)&&!A2[y]) A2[y]=u; }); });
+      /* 12/9 노트는 일본어 발음(시큐리티·액세스…), 문제 번역은 한국식 말(보안·접근…) → 바꾼 이름도 별칭으로(두 번까지 겹쳐 바꿈) */
+      var vs=[ko]; for(var pass=0;pass<2;pass++){ vs.slice().forEach(function(v){ KOR.forEach(function(w){ if(v.indexOf(w[0])>=0){ var nv=v.split(w[0]).join(w[1]); if(vs.indexOf(nv)<0) vs.push(nv); } }); }); }
+      vs.slice(1).forEach(function(v){ der.push(v); v.split(/[·・()（）、/／]/).forEach(function(p){ p=p.trim(); if(p&&p!==v) der.push(p); }); SUF.forEach(function(f){ if(v.length>f.length&&v.slice(-f.length)===f) der.push(v.slice(0,-f.length).trim()); }); });
+      der.forEach(function(x){ var y=sq(x); if((ok(y)||(/^[가-힣]{2}$/.test(y)&&!STOP2[y]))&&!A2[y]) A2[y]=u; }); });
     Object.keys(A2).forEach(function(y){ if(!AL[y]) AL[y]=A2[y]; });
     /* 따로 된 용어가 없는 말(예: 얼리어답터)은 그 말이 빨간 핵심어로 나오는 용어 설명으로 */
-    document.querySelectorAll('.chapter[id^=cptd] li[data-u]>.cdet b.kw').forEach(function(k){ var li=k.closest('li[data-u]'), y=sq(k.textContent.trim()); if(ok(y)&&y.length<=16&&!AL[y]) AL[y]=li.getAttribute('data-u'); });
+    document.querySelectorAll('.chapter[id^=cptd] li[data-u]>.cdet b.kw').forEach(function(k){ var li=k.closest('li[data-u]'), y=sq(k.textContent.trim()); if(ok(y)&&y.length<=10&&!/(으로|에서|하는|이다|해서|한다|된다|[을를이가은는의로에과와도])$/.test(y)&&!/ [가-힣]$/.test(k.textContent.trim())&&!AL[y]) AL[y]=li.getAttribute('data-u'); });
     NM=AL; var keys=Object.keys(AL).filter(function(y){ return y.indexOf(']')<0&&y.indexOf('^')<0&&y.indexOf(String.fromCharCode(92))<0; }).sort(function(a,b){ return b.length-a.length; });
     var pats=keys.map(function(y){ var p=y.split('').map(function(c){ return '['+c+']'; }).join('[  ]*'); if(/^[A-Za-z]/.test(y)) p='(?<![A-Za-z])'+p; if(/[A-Za-z]$/.test(y)) p=p+'(?![A-Za-z])'; return p; });
     RX=new RegExp(pats.join('|'),'g');
     document.querySelectorAll('.chapter[id^=flow] li[data-r]').forEach(function(l){ var r=l.getAttribute('data-r'); if(!FR[r]) FR[r]=l.id; }); }
   var RX=null;
+  /* 두 글자 한국어 용어 중 문제에 흔히 쓰이는 보통 말은 링크하지 않음 */
+  var STOP2={'조합':1,'처리':1,'정보':1,'기술':1,'관리':1,'개발':1,'운용':1,'계획':1,'실행':1,'감시':1,'종결':1,'착수':1,'평가':1,'분석':1,'설계':1,'요건':1,'업무':1,'조직':1,'인사':1,'재무':1,'영업':1,'제조':1,'경영':1,'전략':1,'목표':1,'비용':1,'품질':1,'시간':1,'문제':1,'해결':1,'결과':1,'방법':1,'기능':1,'성능':1,'사람':1,'회사':1,'기업':1,'제품':1,'고객':1,'시장':1,'자산':1,'위협':1,'대책':1,'구성':1,'변경':1,'이용':1,'사용':1,'작업':1,'목적':1,'수단':1,'환경':1,'통신':1,'규칙':1,'기준':1,'표준':1,'방식':1,'형식':1,'구조':1,'입력':1,'사업':1,'요소':1,'부정':1,'특정':1,'출력':1,'이익':1,'외부':1,'판단':1,'갱신':1,'합의':1,'수정':1,'과제':1,'기회':1,'약점':1,'보수':1,'기억':1,'반복':1,'설비':1,'내부':1,'대상':1,'내용':1,'상태':1,'관계':1,'자료':1,'부문':1,'담당':1,'보고':1,'확인':1,'검토':1,'실시':1,'도입':1,'제공':1,'발생':1,'증가':1,'감소':1,'활용':1,'공유':1,'흐름':1,'의사':1,'기가':1,'선택':1,'무선':1,'모델':1,'강화':1,'동기':1,'물건':1,'삭제':1,'수용':1,'인수':1};
   var SUF=[' 개발',' 모델',' 서비스',' 방식',' 기법','의 법칙',' 법칙','도',' 공격',' 이론',' 장치','장치',' 리더',' 언어',' 등','モデル','開発','サービス','方式','図','攻撃','理論','装置'];
   /* 노트의 한국어 이름과 문제 번역이 다른 것(같은 뜻): 노트 이름 → 문제에 나오는 말 */
-  var SYN={'파이어월':['방화벽'],'직능별 조직':['기능별 조직','기능별(직능별) 조직'],'날릿지 매니지먼트':['날리지 매니지먼트','지식 매니지먼트','널리지 매니지먼트'],'에지 컴퓨팅':['엣지 컴퓨팅'],'트로이의 목마':['트로이 목마'],'디지털 포렌식스':['디지털 포렌식'],'폴트 톨러런트':['폴트 톨러런스'],'블레이드 서버':['블레이드형 서버'],'이용자 매뉴얼':['사용자 매뉴얼'],'경영진에 의한 자사매수':['경영진에 의한 자사 인수']};
+  var KOR=[['시큐리티','보안'],
+    ['액세스','접근'],
+    ['어드레스','주소'],
+    ['패스워드','비밀번호'],
+    ['매니지먼트','관리'],
+    ['매상고','매출액'],
+    ['매상','매출'],
+    ['유저','사용자'],
+    ['유저','이용자'],
+    ['코스트','비용'],
+    ['청부','도급'],
+    ['퍼스컴','PC'],
+    ['캐시플로','현금흐름'],
+    ['크레디트','신용'],
+    ['노동자','근로자'],
+    ['스테이크홀더','이해관계자'],
+    ['오브젝트','객체'],
+    ['클록','클럭'],
+    ['에지','엣지'],
+    ['카피','복제'],
+    ['표계산 소프트','스프레드시트'],
+    ['순서도','흐름도'],
+    ['플로차트','흐름도'],
+    ['데팩토 스탠더드','사실상 표준'],
+    ['단위 테스트','단체 테스트'],
+    ['기대치','기댓값'],
+    ['부정합','불일치'],
+    ['날릿지','지식'],
+    ['프라이빗','사설'],
+    ['인공지능','AI'],
+    ['전자 메일','전자메일'],
+    ['전자 메일','이메일'],
+    ['폴리시','정책'],
+    ['리스크 저감','리스크 감소'],
+    ['일의로','고유하게'],
+    ['무차별 대입','총당'],
+    ['숄더 핵','숄더 해킹'],
+    ['도메인명','도메인 이름'],
+    ['비무장지대','DMZ'],
+    ['근거리무선통신','NFC'],
+    ['식별자','ID']];
+  var SYN={'락':['잠금','록'],
+    '봇':['봇넷'],
+    '트리':['트리 구조','나무 구조'],
+    '히어링':['청취','인터뷰'],
+    '갭':['격차'],
+    '사칭':['스푸핑','위장'],
+    '파이어월':['방화벽'],
+    '직능별 조직':['기능별 조직','기능별(직능별) 조직'],
+    '날릿지 매니지먼트':['날리지 매니지먼트','지식 매니지먼트','널리지 매니지먼트'],
+    '에지 컴퓨팅':['엣지 컴퓨팅'],
+    '트로이의 목마':['트로이 목마'],
+    '디지털 포렌식스':['디지털 포렌식'],
+    '폴트 톨러런트':['폴트 톨러런스'],
+    '블레이드 서버':['블레이드형 서버'],
+    '이용자 매뉴얼':['사용자 매뉴얼'],
+    '경영진에 의한 자사매수':['경영진에 의한 자사 인수']};
   function tname(u){ var li=document.querySelector('.chapter[id^=cptd] li[data-u="'+u+'"]>.cb>b'); if(!li) return u; li=li.cloneNode(true); li.querySelectorAll('.bm').forEach(function(x){ x.remove(); }); var j=li.querySelector('.jp'); return (j?j.textContent:li.textContent).trim(); }
   function golink(u,lab){ return '<a class="q-go" href="#" data-u="'+u+'">📖 '+lab.replace(/</g,'&lt;')+'</a>'; }
   /* 글 안의 용어 이름을 모두 링크로(긴 이름 먼저) */
@@ -30308,7 +30369,7 @@ window.fillFlow2 = function (pane) {
     if(us.length){ var d=document.createElement('div'); d.className='q-gos'; d.innerHTML='<span>이 문제의 요약:</span> '+us.map(function(u){ return golink(u,tname(u)); }).join(' '); var src=body.querySelector('.kq-src'); body.insertBefore(d,src||null); }
     var q=body.querySelector('.kq-q'); if(q) linkify(q);
     /* 12/9 「정답과 해설」 안의 용어도 링크(플로팅) */
-    body.querySelectorAll(':scope>details').forEach(function(d){ var sm=d.querySelector(':scope>summary'); if(sm&&sm.textContent.indexOf('정답과 해설')>=0) linkify(d); });
+    body.querySelectorAll(':scope>details').forEach(function(d){ var sm=d.querySelector(':scope>summary'); if(sm&&(sm.textContent.indexOf('정답과 해설')>=0||sm.textContent.indexOf('일본어')>=0)) linkify(d); });
     body.querySelectorAll(':scope>ol>li').forEach(function(li){ var n=linkify(li);
       if(!n){ var t=li.textContent.replace(/^[ ]*[アイウエ]/,'').split(' ').join(''); if(EX[t]){ var s=document.createElement('span'); s.className='c-gos'; s.innerHTML=golink(EX[t],tname(EX[t])); li.appendChild(s); } } }); }
   document.addEventListener('toggle',function(e){ var d=e.target; if(d.open&&d.matches&&d.matches('details.cqd,details.pl-q')) enhance(d.querySelector('.kq-body')); },true);
