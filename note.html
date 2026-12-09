@@ -439,6 +439,10 @@ a.q-term{color:inherit;text-decoration:underline dotted var(--accent);text-decor
 .q-pop-in>.ct-tree{margin:0;padding-left:0;list-style:none}.q-pop-in>.ct-tree>li{list-style:none}
 .q-pop-in li.cl:not(.op)>.cdet{display:none}
 html.pop-on body{overflow:hidden}
+/* 12/9 플로팅 = 노트 내용 */
+.q-pop-load{color:var(--muted);text-align:center;padding:18px 0}
+.q-pop-in>.q-note>details.fold>summary .fchev{display:none}
+.q-pop-in>.q-note{padding-top:4px}
 </style>
 </head>
 <body>
@@ -475,7 +479,7 @@ html.pop-on body{overflow:hidden}
 <details class="chd" data-ch="cptd14"><summary class="tab"><b>14장 상세</b><span class="jp">ネットワーク</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd14-k1">14-01 LAN과 WAN</a><a href="#cptd14-k2">14-02 네트워크 기기</a><a href="#cptd14-k3">14-03 통신 프로토콜</a><a href="#cptd14-k4">14-04 인터넷의 구조</a><a href="#cptd14-k5">14-05 인터넷 서비스</a></div></details>
 <details class="chd" data-ch="cptd15"><summary class="tab"><b>15장 상세</b><span class="jp">情報セキュリティ</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd15-k1">15-01 정보 보안의 위협</a><a href="#cptd15-k2">15-02 리스크 관리</a><a href="#cptd15-k3">15-03 정보 보안 관리</a><a href="#cptd15-k4">15-04 암호 기술의 기본</a><a href="#cptd15-k5">15-05 디지털 서명과 인증국</a><a href="#cptd15-k6">15-06 위협에 대한 대책</a></div></details></details>
 <a class="plantab termtab" href="#terms"><b>가나다순 용어리스트</b><span>모든 장 · A4 인쇄</span></a></details>
-<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261209-1817</div></nav></details>
+<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261209-1833</div></nav></details>
 <div class="chapter" id="terms">
 <div class="wrap">
 <header>
@@ -30391,11 +30395,34 @@ window.fillFlow2 = function (pane) {
   pop.innerHTML='<div class="q-pop-bg"></div><div class="q-pop-card" role="dialog" aria-modal="true"><div class="q-pop-h"><b></b><button type="button" class="q-pop-x" aria-label="닫기">✕</button></div><div class="q-pop-in"></div></div>';
   (document.getElementById('fixL')||document.body).appendChild(pop);
   function reid(h,suf){ return h.replace(/\bid="([^"]+)"/g,'id="$1'+suf+'"').replace(/url\(#([^)]+)\)/g,'url(#$1'+suf+')').replace(/(xlink:href|href)="#([^"]+)"(?=[^>]*\/?>\s*<\/use>|[^>]*\/>)/g,'$1="#$2'+suf+'"').replace(/ class="([^"]*)\bop\b/g,' class="$1'); }
+  /* 12/9 사용자 요청: 플로팅 내용 = 노트 내용. notes.html을 처음 한 번만 읽어 둠(없거나 못 찾으면 용어리스트 설명) */
+  var NOTE=null, NWAIT=null;
+  function loadNotes(cb){ if(NOTE!==null) return cb(); if(NWAIT){ NWAIT.push(cb); return; } NWAIT=[cb];
+    fetch('notes.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ NOTE=new DOMParser().parseFromString(t,'text/html'); })
+      .catch(function(){ NOTE=false; }).then(function(){ var w=NWAIT; NWAIT=null; w.forEach(function(f){ f(); }); }); }
+  function nsq(x){ return (x||'').replace(/[\s 　]+/g,''); }
+  var NC={};
+  function noteFor(u){ if(!NOTE) return null; if(u in NC) return NC[u];
+    var ch=u.split('-')[0], root=NOTE.getElementById('nch'+ch); if(!root) return NC[u]=null;
+    var src=document.querySelector('.chapter[id^=cptd] li[data-u="'+u+'"]'), sec=src&&src.closest('.ct-sec'), sk=sec&&/-k(\d+)$/.exec(sec.id), spre=sk?('ch'+ch+'-s'+sk[1]+'-'):null;
+    var names=Object.keys(NM).filter(function(k){ return NM[k]===u&&k.length>=2; }).sort(function(a,b){ return b.length-a.length; }).slice(0,8);
+    if(!names.length) return NC[u]=null;
+    if(!root._c){ root._c=[]; root.querySelectorAll('details.fold[id],.card').forEach(function(e){ var h=e.tagName==='DETAILS'?e.querySelector(':scope>summary'):e.querySelector('h4.bt[id]'); if(!h) return; if(/덤과연습|책에없는/.test(nsq(h.textContent))) return; var ex=e.parentElement&&e.parentElement.closest('details.fold'); if(ex){ var xs=ex.querySelector(':scope>summary'); if(xs&&/덤과연습|책에없는/.test(nsq(xs.textContent))) return; } var id=e.id||h.id; var tx=nsq(e.textContent); root._c.push({e:e,id:id,h:nsq(h.textContent),t:tx}); }); }
+    var best=null, bs=0;
+    root._c.forEach(function(c){ var sc=0; names.forEach(function(n){ if(c.h.indexOf(n)>=0) sc=Math.max(sc,1000+n.length*10); else { var k=c.t.split(n).length-1; if(k) sc=Math.max(sc,k*10+n.length); } });
+      if(!sc) return; if(spre&&c.id.indexOf(spre)===0) sc+=300;
+      if(sc>bs||(sc===bs&&best&&c.t.length<best.t.length)){ best=c; bs=sc; } });
+    return NC[u]=best&&best.e; }
   function showPop(u){ var src=document.querySelector('.chapter[id^=cptd] li[data-u="'+u+'"]'); if(!src) return; PN++;
     var f=document.getElementById('fixL'); if(f&&pop.parentElement!==f) f.appendChild(pop);
-    var t=document.createElement('div'); t.innerHTML='<ul class="ct-tree">'+reid(src.outerHTML,'-p'+PN)+'</ul>'; var li=t.querySelector('li'); if(li){ li.classList.add('op'); }
-    var inn=pop.querySelector('.q-pop-in'); inn.innerHTML=''; inn.appendChild(t.firstElementChild); inn.scrollTop=0;
-    pop.querySelector('.q-pop-h b').textContent=tname(u); pop.hidden=false; document.documentElement.classList.add('pop-on'); }
+    var inn=pop.querySelector('.q-pop-in'); pop.querySelector('.q-pop-h b').textContent=tname(u); pop.hidden=false; document.documentElement.classList.add('pop-on');
+    inn.innerHTML='<p class="q-pop-load">노트를 불러오는 중…</p>'; var my=PN;
+    loadNotes(function(){ if(my!==PN||pop.hidden) return; var n=noteFor(u), t=document.createElement('div');
+      if(n){ t.className='q-note'; t.innerHTML=reid(n.outerHTML,'-p'+PN); t.querySelectorAll('details').forEach(function(d){ d.open=true; });
+        t.querySelectorAll('a[href^="#"]').forEach(function(a){ var sp=document.createElement('span'); sp.innerHTML=a.innerHTML; a.replaceWith(sp); });
+        var b=t.querySelector('.q-note>details>summary'); if(b) b.style.pointerEvents='none'; }
+      else { t.innerHTML='<ul class="ct-tree">'+reid(src.outerHTML,'-p'+PN)+'</ul>'; var li=t.querySelector('li'); if(li){ li.classList.add('op'); } t=t.firstElementChild; }
+      inn.innerHTML=''; inn.appendChild(t); inn.scrollTop=0; }); }
   function hidePop(){ pop.hidden=true; document.documentElement.classList.remove('pop-on'); pop.querySelector('.q-pop-in').innerHTML=''; }
   pop.addEventListener('click',function(e){ if(e.target.closest('.q-pop-x')||e.target.classList.contains('q-pop-bg')) hidePop(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!pop.hidden) hidePop(); });
