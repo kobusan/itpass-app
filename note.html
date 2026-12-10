@@ -503,7 +503,7 @@ html.pop-on body{overflow:hidden}
 <details class="chd" data-ch="cptd14"><summary class="tab"><b>14장 상세</b><span class="jp">ネットワーク</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd14-k1">14-01 LAN과 WAN</a><a href="#cptd14-k2">14-02 네트워크 기기</a><a href="#cptd14-k3">14-03 통신 프로토콜</a><a href="#cptd14-k4">14-04 인터넷의 구조</a><a href="#cptd14-k5">14-05 인터넷 서비스</a></div></details>
 <details class="chd" data-ch="cptd15"><summary class="tab"><b>15장 상세</b><span class="jp">情報セキュリティ</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd15-k1">15-01 정보 보안의 위협</a><a href="#cptd15-k2">15-02 리스크 관리</a><a href="#cptd15-k3">15-03 정보 보안 관리</a><a href="#cptd15-k4">15-04 암호 기술의 기본</a><a href="#cptd15-k5">15-05 디지털 서명과 인증국</a><a href="#cptd15-k6">15-06 위협에 대한 대책</a></div></details></details>
 <a class="plantab termtab" href="#terms"><b>가나다순 용어리스트</b><span>모든 장 · A4 인쇄</span></a></details>
-<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261210-1521</div></nav></details>
+<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261210-1527</div></nav></details>
 <div class="chapter" id="terms">
 <div class="wrap">
 <header>
@@ -30154,21 +30154,27 @@ window.fillFlow2 = function (pane) {
 <script>
 // 12/10 사용자 요청: 모든 계층 타이틀 왼쪽 체크박스. 체크하면 닫혀 있을 때 「학습완료」 표시.
 // 상세리스트(data-u)와 개념별 정리(data-r)가 같은 용어면 같이 체크됨. 저장: localStorage 'itpass-learned'
-// 12/10 사용자 요청: 「전체 / 학습완료만 / 아직만」 보기. 저장: localStorage 'itpass-lfilter' (a|d|t)
+// 12/10 사용자 요청: 「전체 / 학습완료만 / 아직만」 보기. 교시(.pl-blk)마다·페이지마다 따로 설정. 저장: localStorage 'itpass-lfilter2' {칸 id: a|d|t}
 (function(){
-  var K='itpass-learned', KF='itpass-lfilter', S={}, F='a';
-  try{ S=JSON.parse(localStorage.getItem(K)||'{}')||{}; F=localStorage.getItem(KF)||'a'; }catch(e){}
-  function de(){ return document.body||document.documentElement; }
+  var K='itpass-learned', KF='itpass-lfilter2', S={}, FM={};
+  try{ S=JSON.parse(localStorage.getItem(K)||'{}')||{}; FM=JSON.parse(localStorage.getItem(KF)||'{}')||{}; }catch(e){}
   function key(li){ return li.getAttribute('data-u')||li.getAttribute('data-r'); }
-  function setF(f){ F=f; de().classList.toggle('lf-done',f==='d'); de().classList.toggle('lf-todo',f==='t');
-    document.querySelectorAll('.lf-bar button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-f')===f); }); }
+  /* 보기 범위 = 교시 칸(.pl-blk) 또는 장 페이지(.chapter), 단독 페이지면 body */
+  function scope(el){ return el.closest('.pl-blk')||el.closest('.chapter')||document.body; }
+  function sid(sc){ return sc.id||'page'; }
+  function setF(sc,f){ sc.classList.toggle('lf-done',f==='d'); sc.classList.toggle('lf-todo',f==='t');
+    var b=sc.querySelector('.lf-bar'); if(b) b.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-f')===f); }); }
+  function mkbar(){ var d=document.createElement('div'); d.className='lf-bar'; d.setAttribute('role','group'); d.setAttribute('aria-label','보기');
+    d.innerHTML='<span>보기</span><button type="button" data-f="a">전체</button><button type="button" data-f="d">✓ 학습완료만</button><button type="button" data-f="t">아직만</button>'; return d; }
   /* 보기 거르기용: 자기 또는 아래에 학습완료(.hd) / 아직(.ht)이 있는지 */
   function mark(root){ (root||document).querySelectorAll('.ct-tree li.lk').forEach(function(li){
     var d=li.classList.contains('lrn'); li.classList.toggle('hd',d||!!li.querySelector('li.lk.lrn')); li.classList.toggle('ht',!d||!!li.querySelector('li.lk:not(.lrn)')); }); }
-  function bar(root){ (root||document).querySelectorAll('.ct-body').forEach(function(b){ if(!b.querySelector('.ct-tree')) return; var p=b.previousElementSibling; if(p&&p.classList.contains('lf-bar')) return;
-    var d=document.createElement('div'); d.className='lf-bar'; d.setAttribute('role','group'); d.setAttribute('aria-label','보기');
-    d.innerHTML='<span>보기</span><button type="button" data-f="a">전체</button><button type="button" data-f="d">✓ 학습완료만</button><button type="button" data-f="t">아직만</button>';
-    b.parentElement.insertBefore(d,b); }); setF(F); }
+  function bar(root){ root=root||document;
+    /* 교시마다: 교시 안 첫 용어 묶음 앞에 */
+    root.querySelectorAll('.pl-blk').forEach(function(bk){ var t=bk.querySelector('.ct-tree'); if(!t||bk.querySelector('.lf-bar')) return; var s=t.closest('.ct-sec')||t; s.parentElement.insertBefore(mkbar(),s); setF(bk,FM[sid(bk)]||'a'); });
+    /* 상세리스트·개념별 정리 페이지마다: 본문(.ct-body) 앞에 */
+    root.querySelectorAll('.ct-body').forEach(function(b){ if(!b.querySelector('.ct-tree')||b.querySelector('.pl-blk')) return; var p=b.previousElementSibling; if(p&&p.classList.contains('lf-bar')) return;
+      b.parentElement.insertBefore(mkbar(),b); var sc=scope(b); setF(sc,FM[sid(sc)]||'a'); }); }
   window.addChk=function(root){ root=root||document;
     root.querySelectorAll('.ct-tree li').forEach(function(li){ var k=key(li), cb=li.querySelector(':scope>.cb'); if(!k||!cb) return; li.classList.add('lk');
       var x=cb.querySelector(':scope>.ct-done');
@@ -30178,7 +30184,7 @@ window.fillFlow2 = function (pane) {
     mark(root); bar(root); };
   document.addEventListener('click',function(e){ if(!e.target.closest) return;
     if(e.target.closest('.ct-done')){ e.stopPropagation(); return; }
-    var b=e.target.closest('.lf-bar button'); if(b){ e.stopPropagation(); setF(b.getAttribute('data-f')); try{ localStorage.setItem(KF,F); }catch(_){} } },true);
+    var b=e.target.closest('.lf-bar button'); if(b){ e.stopPropagation(); var sc=scope(b), f=b.getAttribute('data-f'); setF(sc,f); FM[sid(sc)]=f; try{ localStorage.setItem(KF,JSON.stringify(FM)); }catch(_){} } },true);
   document.addEventListener('change',function(e){ var x=e.target; if(!x.classList||!x.classList.contains('ct-done')) return;
     var own=x.parentElement.parentElement, k=key(own); if(!k) return;
     /* 개념별 정리에서 여러 장의 같은 용어를 합친 칸이면 합친 용어도 같이 */
