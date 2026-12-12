@@ -531,7 +531,7 @@ html.pop-on body{overflow:hidden}
 <details class="chd" data-ch="cptd14"><summary class="tab"><b>14장 상세</b><span class="jp">ネットワーク</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd14-k1">14-01 LAN과 WAN</a><a href="#cptd14-k2">14-02 네트워크 기기</a><a href="#cptd14-k3">14-03 통신 프로토콜</a><a href="#cptd14-k4">14-04 인터넷의 구조</a><a href="#cptd14-k5">14-05 인터넷 서비스</a></div></details>
 <details class="chd" data-ch="cptd15"><summary class="tab"><b>15장 상세</b><span class="jp">情報セキュリティ</span><svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="secs"><a href="#cptd15-k1">15-01 정보 보안의 위협</a><a href="#cptd15-k2">15-02 리스크 관리</a><a href="#cptd15-k3">15-03 정보 보안 관리</a><a href="#cptd15-k4">15-04 암호 기술의 기본</a><a href="#cptd15-k5">15-05 디지털 서명과 인증국</a><a href="#cptd15-k6">15-06 위협에 대한 대책</a></div></details></details>
 <a class="plantab termtab" href="#terms"><b>가나다순 용어리스트</b><span>모든 장 · A4 인쇄</span></a></details>
-<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261211-1841</div></nav></details>
+<div class="appver" style="font-size:11px;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px">앱 버전 20261212-1431</div></nav></details>
 <div class="chapter" id="terms">
 <div class="wrap">
 <header>
@@ -30286,8 +30286,16 @@ window.fillFlow2 = function (pane) {
   }
   // 12/11 분야별 과거문제: 앱에서는 처음 열 때 kakomon/kkN.html을 읽어 넣음(앱 본문이 무거워지지 않게)
   function loadKK(ch){ var p=document.getElementById(ch); if(!p||!p.getAttribute('data-src')||p.getAttribute('data-ld')) return; p.setAttribute('data-ld','1'); var want=decodeURIComponent((location.hash||'').slice(1));
-    fetch(p.getAttribute('data-src')).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ p.innerHTML=t; if(window.kkInit) kkInit(p); if(p.hidden) return; if(want.indexOf(ch+'-')===0&&document.getElementById(want)){ if(location.hash==='#'+want) show(true); else location.hash='#'+want; } else show(true); })
-    .catch(function(){ p.removeAttribute('data-ld'); var l=p.querySelector('.kk-load'); if(l) l.textContent='불러오지 못했어요. 인터넷 연결을 확인하고 메뉴에서 다시 열어 주세요.'; }); }
+    /* 12/12 폰에서 「불러오지 못했어요」: 실패하면 캐시를 건너뛰고 한 번 더 받고, 그래도 안 되면 이유와 「다시 시도」 버튼을 보여 줌 */
+    var src=p.getAttribute('data-src'), why='';
+    function get(u,o){ return fetch(u,o).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(function(t){ if(t.indexOf('pl-q')<0) throw new Error('내용이 비어 있음 '+t.length); return t; }); }
+    get(src).catch(function(e){ why=String(e&&e.message||e); return get(src+'?v='+Date.now(),{cache:'no-store'}); }).then(function(t){ p.innerHTML=t;
+      try{ if(window.kkInit) kkInit(p); }catch(e){ console.error(e); }
+      if(p.hidden) return; if(want.indexOf(ch+'-')===0&&document.getElementById(want)){ if(location.hash==='#'+want) show(true); else location.hash='#'+want; } else show(true); })
+    .catch(function(e){ p.removeAttribute('data-ld'); var l=p.querySelector('.kk-load'); if(!l) return;
+      l.innerHTML='불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.<br><small style="color:var(--muted)"></small><br><button type="button" class="kk-retry" style="margin-top:8px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);font-size:14px">↻ 다시 시도</button>';
+      l.querySelector('small').textContent='('+[why,String(e&&e.message||e)].filter(Boolean).join(' / ')+')';
+      l.querySelector('.kk-retry').onclick=function(){ l.textContent='불러오는 중…'; loadKK(ch); }; }); }
   // 12/9 개념별 정리: 처음 열 때 상세리스트의 묶음을 복사해 옴(id는 뒤에 -f를 붙여 겹치지 않게)
   function fillFlow(ch){
     var fp=document.getElementById(ch); if(!fp||(ch.indexOf('flow')!==0&&ch.indexOf('pass')!==0)) return;
